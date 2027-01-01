@@ -1,0 +1,4 @@
+alert.json
+body.md
+__pycache__/
+*trades_backup*

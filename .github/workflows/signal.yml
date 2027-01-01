@@ -1,0 +1,48 @@
+name: Monthly signal
+on:
+  schedule:                      # times are UTC; India is 5:30 ahead
+    - cron: "7 3 1-5 * *"        # 8:37 am, first days of the month
+    - cron: "37 5 1-5 * *"       # 11:07 am
+    - cron: "37 11 * * 1-5"      # 5:07 pm on weekdays, closing prices
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: Send a test email
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+concurrency: signal
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet --upgrade yfinance pandas numpy requests
+      - run: python job/update.py
+      - name: Save the new data
+        run: |
+          git config user.name "signal-job"
+          git config user.email "signal-job@users.noreply.github.com"
+          git add docs/data job/ind_nifty500list.csv
+          git diff --cached --quiet || (git commit -m "Update data" && git pull --rebase && git push)
+      - name: Send the email
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+          TEST: ${{ inputs.test_email }}
+        run: |
+          if [ "$TEST" = "true" ]; then
+            echo '{"title":"Test email from your signal app","body":"Email alerts are working."}' > alert.json
+          fi
+          if [ -f alert.json ]; then
+            jq -r .body alert.json > body.md
+            printf '\n\nhttps://%s.github.io/%s/\n\n@%s\n' "$OWNER" "$REPO" "$OWNER" >> body.md
+            gh issue create --title "$(jq -r .title alert.json)" --body-file body.md --assignee "$OWNER"
+          fi

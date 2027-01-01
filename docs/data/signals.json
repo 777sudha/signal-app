@@ -1,0 +1,513 @@
+[
+ {
+  "month": "2026-07",
+  "asof": "2026-06-30",
+  "slots": 20,
+  "stocks": [
+   {
+    "s": "ACUTAAS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "ATHERENERG",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "AEGISLOG",
+    "sector": "Oil Gas & Consumable Fuels"
+   },
+   {
+    "s": "LAURUSLABS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "MAHABANK",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "BSE",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "BELRISE",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "BHARATFORG",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "CAPLIPOINT",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "J&KBANK",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "GRANULES",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "MCX",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "CHENNPETRO",
+    "sector": "Oil Gas & Consumable Fuels"
+   },
+   {
+    "s": "ANANDRATHI",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "VIJAYA",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "CRAFTSMAN",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "GABRIEL",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "ATGL",
+    "sector": "Oil Gas & Consumable Fuels"
+   },
+   {
+    "s": "COALINDIA",
+    "sector": "Oil Gas & Consumable Fuels"
+   },
+   {
+    "s": "GAIL",
+    "sector": "Oil Gas & Consumable Fuels"
+   }
+  ]
+ },
+ {
+  "month": "2026-08",
+  "asof": "2026-07-31",
+  "slots": 20,
+  "stocks": [
+   {
+    "s": "ATHERENERG",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "LAURUSLABS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "ACUTAAS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "SONACOMS",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "BHARATFORG",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "SAILIFE",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "GRANULES",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "CRAFTSMAN",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "WOCKPHARMA",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "BELRISE",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "FEDERALBNK",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "J&KBANK",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "IFCI",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "MANAPPURAM",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "NUVAMA",
+    "sector": "Financial Services"
+   }
+  ]
+ },
+ {
+  "month": "2026-09",
+  "asof": "2026-08-31",
+  "slots": 20,
+  "stocks": [
+   {
+    "s": "ATHERENERG",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "LAURUSLABS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "ACUTAAS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "IFCI",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "SONACOMS",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "NEULANDLAB",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "SAILIFE",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "MCX",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "GLAND",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "PAYTM",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "ANANDRATHI",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "CGCL",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "CRAFTSMAN",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "RKFORGE",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "MOTHERSON",
+    "sector": "Automobile and Auto Components"
+   }
+  ]
+ },
+ {
+  "month": "2026-10",
+  "asof": "2026-09-30",
+  "slots": 20,
+  "stocks": [
+   {
+    "s": "ATHERENERG",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "LAURUSLABS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "SONACOMS",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "DIVISLAB",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "SAILIFE",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "WOCKPHARMA",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "ACUTAAS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "RKFORGE",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "CRAFTSMAN",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "BOSCHLTD",
+    "sector": "Automobile and Auto Components"
+   }
+  ]
+ },
+ {
+  "month": "2026-11",
+  "asof": "2026-10-30",
+  "slots": 20,
+  "stocks": [
+   {
+    "s": "LAURUSLABS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "ACUTAAS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "GLAND",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "SAILIFE",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "DIVISLAB",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "COFORGE",
+    "sector": "Information Technology"
+   },
+   {
+    "s": "CYIENT",
+    "sector": "Information Technology"
+   },
+   {
+    "s": "LTTS",
+    "sector": "Information Technology"
+   },
+   {
+    "s": "TECHM",
+    "sector": "Information Technology"
+   },
+   {
+    "s": "PERSISTENT",
+    "sector": "Information Technology"
+   },
+   {
+    "s": "PHOENIXLTD",
+    "sector": "Realty"
+   },
+   {
+    "s": "DLF",
+    "sector": "Realty"
+   },
+   {
+    "s": "OBEROIRLTY",
+    "sector": "Realty"
+   },
+   {
+    "s": "LODHA",
+    "sector": "Realty"
+   },
+   {
+    "s": "PRESTIGE",
+    "sector": "Realty"
+   }
+  ]
+ },
+ {
+  "month": "2026-12",
+  "asof": "2026-11-30",
+  "slots": 20,
+  "stocks": [
+   {
+    "s": "ATHERENERG",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "WELSPUNLIV",
+    "sector": "Textiles"
+   },
+   {
+    "s": "LAURUSLABS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "CPPLUS",
+    "sector": "Capital Goods"
+   },
+   {
+    "s": "WELCORP",
+    "sector": "Capital Goods"
+   },
+   {
+    "s": "ACUTAAS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "PVRINOX",
+    "sector": "Media Entertainment & Publication"
+   },
+   {
+    "s": "SAILIFE",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "DIVISLAB",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "CEMPRO",
+    "sector": "Construction"
+   },
+   {
+    "s": "GLAND",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "SAREGAMA",
+    "sector": "Media Entertainment & Publication"
+   },
+   {
+    "s": "ABDL",
+    "sector": "Fast Moving Consumer Goods"
+   },
+   {
+    "s": "NAVINFLUOR",
+    "sector": "Chemicals"
+   },
+   {
+    "s": "THELEELA",
+    "sector": "Consumer Services"
+   },
+   {
+    "s": "KALYANKJIL",
+    "sector": "Consumer Durables"
+   },
+   {
+    "s": "MCX",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "ACMESOLAR",
+    "sector": "Power"
+   },
+   {
+    "s": "SYRMA",
+    "sector": "Capital Goods"
+   },
+   {
+    "s": "SONACOMS",
+    "sector": "Automobile and Auto Components"
+   }
+  ]
+ },
+ {
+  "month": "2027-01",
+  "asof": "2026-12-31",
+  "nifty_up": true,
+  "slots": 20,
+  "note": "List you traded on 1 January, from the NIFTY-gate version",
+  "stocks": [
+   {
+    "s": "ATHERENERG",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "LAURUSLABS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "SAILIFE",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "DIVISLAB",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "CPPLUS",
+    "sector": "Capital Goods"
+   },
+   {
+    "s": "WELCORP",
+    "sector": "Capital Goods"
+   },
+   {
+    "s": "AEGISLOG",
+    "sector": "Oil Gas & Consumable Fuels"
+   },
+   {
+    "s": "WELSPUNLIV",
+    "sector": "Textiles"
+   },
+   {
+    "s": "SONACOMS",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "CRAFTSMAN",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "THELEELA",
+    "sector": "Consumer Services"
+   },
+   {
+    "s": "NAVINFLUOR",
+    "sector": "Chemicals"
+   },
+   {
+    "s": "MOTILALOFS",
+    "sector": "Financial Services"
+   },
+   {
+    "s": "PPLPHARMA",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "ACUTAAS",
+    "sector": "Healthcare"
+   },
+   {
+    "s": "KALYANKJIL",
+    "sector": "Consumer Durables"
+   },
+   {
+    "s": "PVRINOX",
+    "sector": "Media Entertainment & Publication"
+   },
+   {
+    "s": "HONASA",
+    "sector": "Fast Moving Consumer Goods"
+   },
+   {
+    "s": "RKFORGE",
+    "sector": "Automobile and Auto Components"
+   },
+   {
+    "s": "COFORGE",
+    "sector": "Information Technology"
+   }
+  ]
+ }
+]
