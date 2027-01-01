@@ -223,7 +223,13 @@ def update_prices(signals):
         print("Prices not updated: Yahoo returned too few stocks")
         return
     newest = max(c.index[-1] for c in d.values()).normalize()
+    now = today()
+    during = newest == now.normalize() and now.hour * 60 + now.minute < 15 * 60 + 45
+    prev = {t[:-3]: round(float(c.iloc[-2]), 2) for t, c in sorted(d.items())
+            if len(c) > 1 and c.index[-1].normalize() == newest}
     write("prices.json", {"date": f"{newest:%Y-%m-%d}",
+                          "time": now.strftime("%H:%M") if during else None,
+                          "prev": prev,
                           "close": {t[:-3]: round(float(c.iloc[-1]), 2) for t, c in sorted(d.items())}})
     print(f"Prices updated: {len(d)} stocks, {newest:%d %b %Y}")
 

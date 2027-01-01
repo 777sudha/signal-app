@@ -20,6 +20,8 @@ const rs=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN')
 const gain=n=>(n>0?'+':'')+rs(n);
 const pct=n=>(n>0?'+':n<0?'−':'')+Math.abs(n*100).toFixed(1)+'%';
 const px=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+const clock=t=>{const[h,m]=t.split(':').map(Number);return`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}`};
+const priceNote=()=>!prices.date?'':prices.time?`Prices at ${clock(prices.time)}, ${day(prices.date)}. `:`Closing prices of ${day(prices.date)}. `;
 const tone=n=>n>0?'buy':n<0?'sell':'';
 const localDate=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const day=s=>s?new Date(s+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
@@ -81,20 +83,22 @@ function signalView(){
 function journalView(){
   const h=holdings(),closed=trades.filter(t=>t.sell!=null).sort((a,b)=>b.sellDate.localeCompare(a.sellDate));
   const done=closed.reduce((a,t)=>a+(t.sell-t.buy)*t.qty,0),wins=closed.filter(t=>t.sell>t.buy).length;
-  let inv=0,val=0,missing=0;
-  for(const x of h){const p=prices.close[x.stock];inv+=x.cost;if(p==null){missing++;val+=x.cost}else val+=p*x.qty}
+  let inv=0,val=0,missing=0,today=0,known=0;
+  for(const x of h){const p=prices.close[x.stock];inv+=x.cost;if(p==null){missing++;val+=x.cost}else val+=p*x.qty;const q=(prices.prev||{})[x.stock];if(p!=null&&q){known++;today+=(p-q)*x.qty}}
   const out=[el('h1',{},'Journal')];
   if(!saved)out.push(el('p',{class:'note'},'This browser is not saving your trades. Turn off private browsing, then try again.'));
   out.push(el('dl',{class:'totals'},
     el('div',{},el('dt',{},'Invested now'),el('dd',{},rs(inv))),
     el('div',{},el('dt',{},'Value now'),el('dd',{},rs(val))),
     el('div',{},el('dt',{},'Open profit or loss'),el('dd',{class:tone(val-inv)},gain(val-inv))),
-    el('div',{},el('dt',{},'Closed profit or loss'),el('dd',{class:tone(done)},gain(done)))));
-  out.push(el('p',{class:'small soft'},(prices.date?'Prices of '+day(prices.date)+'. ':'')+(missing?missing+' without a price, counted at cost. ':'')+'Before charges and tax.'));
+    el('div',{},el('dt',{},'Closed profit or loss'),el('dd',{class:tone(done)},gain(done))),
+    known?el('div',{},el('dt',{},prices.date===localDate()?'Change today':'Change on '+day(prices.date)),el('dd',{class:tone(today)},gain(today))):null));
+  out.push(el('p',{class:'small soft'},priceNote()+(missing?missing+' without a price, counted at cost. ':'')+'Before charges and tax.'));
   out.push(el('button',{class:'act main',onclick:()=>buyForm('')},'Add a purchase'));
-  out.push(leaf('Holding','',h.length,h.length?el('ul',{},h.map(x=>{const p=prices.close[x.stock],g=p==null?null:p*x.qty-x.cost;
+  out.push(leaf('Holding','',h.length,h.length?el('ul',{},h.map(x=>{const p=prices.close[x.stock],g=p==null?null:p*x.qty-x.cost,q=(prices.prev||{})[x.stock];
     return el('li',{class:'row'},el('button',{class:'rowbtn',onclick:()=>stockSheet(x.stock)},
-      el('span',{class:'name'},x.stock,el('span',{class:'sub'},`${x.qty} at ${px(x.cost/x.qty)}`)),
+      el('span',{class:'name'},x.stock,el('span',{class:'sub'},`${x.qty} at ${px(x.cost/x.qty)}`),
+        p==null?null:el('span',{class:'sub'},`Now ${px(p)}`,q?el('span',{class:tone(p-q)},` ${pct(p/q-1)}`):null)),
       el('span',{class:'right'},g==null?el('span',{class:'soft'},'No price'):[el('span',{class:'name '+tone(g)},gain(g)),el('span',{class:'sub'},pct(g/x.cost))])))})):el('p',{class:'soft',style:'padding:12px 0 4px'},'No shares yet. Add a purchase or restore a backup.')));
   out.push(leaf('Closed','',closed.length,closed.length?[el('p',{class:'small soft',style:'padding-top:10px'},`${wins} of ${closed.length} made a profit`),
     el('ul',{},closed.map(t=>{const g=(t.sell-t.buy)*t.qty;return el('li',{class:'row'},el('button',{class:'rowbtn',onclick:()=>tradeSheet(t)},
@@ -210,5 +214,6 @@ async function refresh(){
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+setInterval(()=>{if(!document.hidden)refresh()},3e5);
 load();refresh();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

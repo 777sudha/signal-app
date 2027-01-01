@@ -3,6 +3,7 @@ on:
   schedule:                      # times are UTC; India is 5:30 ahead
     - cron: "7 3 1-5 * *"        # 8:37 am, first days of the month
     - cron: "37 5 1-5 * *"       # 11:07 am
+    - cron: "7,37 4-9 * * 1-5"  # every 30 min, 9:37 am to 3:07 pm on weekdays
     - cron: "37 11 * * 1-5"      # 5:07 pm on weekdays, closing prices
   workflow_dispatch:
     inputs:
